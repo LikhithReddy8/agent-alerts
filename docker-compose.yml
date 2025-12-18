@@ -1,0 +1,28 @@
+# Agent Alerts Platform - Docker Compose
+# For local development
+
+version: "3.8"
+
+services:
+  agent-alerts:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - LOG_LEVEL=INFO
+      - USE_DATABASE=false
+      - AUTO_CREATE_PROJECTS=true
+      # Add your keys here or use env_file
+      # - OPENAI_API_KEY=sk-...
+      # - SLACK_WEBHOOK_URL=https://hooks.slack.com/...
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
